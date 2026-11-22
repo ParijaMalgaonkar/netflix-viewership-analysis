@@ -1,0 +1,17 @@
+# Keep data folders in the repo, but never upload the data files themselves
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Large or local files
+*.tsv.gz
+*.db
+*.csv
+
+# R and RStudio files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Mac system files
+.DS_Store
