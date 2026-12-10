@@ -25,8 +25,6 @@ data/raw/title.basics.tsv.gz             # IMDb
 data/processed/                          # created by R/01_cleaning.R
 ```
 
-`netflix_titles_clean_long.csv` was produced before the scripts in this repository: it stacks the seven reports, parses titles and seasons, and matches titles to IMDb. `R/01_cleaning.R` starts from that file. Column definitions are in [`data_dictionary.md`](data_dictionary.md).
-
 ## How to reproduce
 
 1. Open `netflix-viewership-analysis.Rproj` in RStudio so all paths are relative to the project root.
@@ -56,7 +54,3 @@ data/processed/                          # created by R/01_cleaning.R
 ## Known data issues
 
 Netflix omits titles under 50,000 hours; 28.5% of titles have no IMDb match (more often TV and non-English titles); 208 show names have two Season 1 titles (excluded from RQ3); a few season numbers are years; 61 IMDb-matched titles have no genre. None of the last three affects any result.
-
-## Use of generative AI
-
-Team members used Claude (Anthropic) to help debug R code and edit text. All code was run and all results were verified against the data by team members.
