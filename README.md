@@ -59,4 +59,4 @@ Netflix omits titles under 50,000 hours; 28.5% of titles have no IMDb match (mor
 
 ## Use of generative AI
 
-Team members used Claude (Anthropic) to help draft and debug R code, check analyses, and edit text. All code was run and all results were verified against the data by team members.
+Team members used Claude (Anthropic) to help debug R code and edit text. All code was run and all results were verified against the data by team members.
