@@ -1,0 +1,15 @@
+predictor,coefficient,retention_difference_pct,ci_lower_pct,ci_upper_pct
+later_season,-0.0207,-4.6455,-5.7021,-3.5771
+genre_Drama,-0.084,-17.5851,-24.0323,-10.5908
+genre_Comedy,-0.0123,-2.7931,-10.1243,5.1361
+genre_Animation,-0.0463,-10.1149,-17.8794,-1.6163
+genre_Adventure,-0.0333,-7.3839,-16.1679,2.3206
+genre_Action,-0.0513,-11.1348,-20.1042,-1.1583
+genre_Crime,0.0178,4.1926,-3.627,12.6466
+genre_Romance,0.0416,10.0458,1.0563,19.8349
+genre_Mystery,-0.0619,-13.2832,-20.8471,-4.9965
+genre_Family,5e-4,0.1232,-11.1745,12.8579
+genre_Reality_TV,0.1393,37.8164,20.3536,57.8129
+genre_Fantasy,-0.0686,-14.6088,-21.0592,-7.6314
+is_original,-0.0553,-11.9598,-16.2359,-7.4653
+is_non_english,0.0445,10.797,2.6933,19.5401

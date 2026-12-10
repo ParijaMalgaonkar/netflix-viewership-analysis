@@ -1,0 +1,13 @@
+year,characteristic,pct_change,ci_lower,ci_upper,p_value
+2024,TV vs Film,6.3,0.1,12.9,0.0449
+2024,Globally available,180.4,161.4,200.7,3.439999999999999e-178
+2024,Netflix Original,-45,-48.8,-40.9,6.759999999999999e-60
+2024,Non-English,-48.2,-50.7,-45.6,4.3199999999999987e-147
+2024,Action genre,47.2,37.7,57.3,5.7099999999999994e-30
+2024,Release year (per year),1.9,1.6,2.2,5.28e-39
+2025,TV vs Film,3.3,-2.5,9.5,0.271
+2025,Globally available,177.3,159.8,196,5.629999999999997e-199
+2025,Netflix Original,-45.9,-49.5,-42.1,6.809999999999998e-69
+2025,Non-English,-52.5,-54.8,-50.1,7.229999999999997e-184
+2025,Action genre,30.7,22.2,39.7,5.37e-15
+2025,Release year (per year),1.3,1,1.6,1.13e-21

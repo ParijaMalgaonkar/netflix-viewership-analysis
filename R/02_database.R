@@ -1,12 +1,33 @@
-# 02_database.R | Member B | Build netflix.db from the four shared CSVs (v1)
-# Run from the project folder. Set data_dir to the shared data folder.
-library(DBI); library(RSQLite); library(tidyverse)
+# ==============================================================================
+# Team 22 — Content Characteristics, Popularity, and Staying Power in
+#           Netflix Viewership, 2023–2026
+# File:     R/02_database.R
+# Author:   Arina Serebryanik (Member B)
+# Purpose:  Build the normalized SQLite database (netflix.db) from the shared
+#           data files and check its keys.
+# Inputs:   data/processed/netflix_long_v1.csv
+#           data/processed/netflix_imdb_final_v1.csv
+#           data/processed/title_genres_v1.csv
+# Outputs:  netflix.db (project root; not on GitHub because of its size)
+# Run after: 01_cleaning.R. Run from the project root.
+# Packages: DBI, RSQLite, tidyverse
+# Data version: v1        Last updated: 2026-12-09
+# ==============================================================================
 
-data_dir <- "data"   # <- change to your shared-folder path
-f1 <- read_csv(file.path(data_dir, "netflix_long_v1.csv"),         show_col_types = FALSE)
-f2 <- read_csv(file.path(data_dir, "netflix_imdb_final_v1.csv"),   show_col_types = FALSE)
-f3 <- read_csv(file.path(data_dir, "title_genres_v1.csv"),         show_col_types = FALSE)
+library(DBI)
+library(RSQLite)
+library(tidyverse)
 
+# ---- 1. Load data ------------------------------------------------------------
+f1 <- read_csv("data/processed/netflix_long_v1.csv",       show_col_types = FALSE)
+f2 <- read_csv("data/processed/netflix_imdb_final_v1.csv", show_col_types = FALSE)
+f3 <- read_csv("data/processed/title_genres_v1.csv",       show_col_types = FALSE)
+
+# ---- 2. Create the schema ----------------------------------------------------
+# WHY: one title appears in many periods and can have several genres, so the
+#      data is split into four tables; title_genres is the bridge table for the
+#      many-to-many title–genre relationship.
+# [USED IN] Report: Sec 2.2 (database schema)
 if (file.exists("netflix.db")) file.remove("netflix.db")
 con <- dbConnect(SQLite(), "netflix.db")
 dbExecute(con, "PRAGMA foreign_keys = ON")
@@ -28,6 +49,7 @@ dbExecute(con, "CREATE TABLE title_genres (
   title_key TEXT REFERENCES titles(title_key), genre TEXT,
   PRIMARY KEY (title_key, genre))")
 
+# ---- 3. Fill the tables ------------------------------------------------------
 periods_df <- f1 |>
   distinct(period, report_year, report_half, period_start, period_end) |>
   arrange(period) |>
@@ -42,13 +64,21 @@ titles_df <- f2 |>
 
 engagement_df <- f1 |> select(title_key, period, hours_viewed, views, available_globally)
 
-# Order matters because of foreign keys: periods and titles first
+# NOTE: parent tables (periods, titles) are filled first because of the foreign keys.
 dbAppendTable(con, "periods",      periods_df)
 dbAppendTable(con, "titles",       titles_df)
 dbAppendTable(con, "engagement",   engagement_df)
 dbAppendTable(con, "title_genres", f3)
 
-# Sanity checks
+# WHY: RQ3 joins titles to itself on show_name; an index makes that join fast.
+dbExecute(con, "CREATE INDEX idx_titles_show ON titles(show_name, season_number)")
+
+# ---- 4. Checks ---------------------------------------------------------------
+# [USED IN] Report: Sec 2.2 (32,337 titles, 115,932 engagement rows, no key violations)
 print(dbGetQuery(con, "SELECT COUNT(*) AS n_titles FROM titles"))
-print(dbGetQuery(con, "PRAGMA foreign_key_check"))   # should return 0 rows
+print(dbGetQuery(con, "SELECT COUNT(*) AS n_engagement FROM engagement"))
+fk_problems <- dbGetQuery(con, "PRAGMA foreign_key_check")
+cat("Foreign-key violations:", nrow(fk_problems), "\n")
+stopifnot(nrow(fk_problems) == 0)
+
 dbDisconnect(con)
