@@ -15,3 +15,9 @@ data/**
 
 # Mac system files
 .DS_Store
+
+# Allow result tables in output/
+!output/*.csv
+
+# RStudio preview files
+*.html
